@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-motion="playing">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Station Expansion DIY</title>
+<meta name="description" content="Power Station Expansion DIY is a plain language guide and sizing calculator to help a homeowner add batteries and solar panels to a portable power station, so essential appliances run longer for less money than buying a bigger unit.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="brand">Power Station <span>Expansion DIY</span></div>
+    <div class="header-actions">
+      <button class="pill" id="motion-toggle" aria-pressed="false">Pause motion</button>
+      <button class="pill" id="theme-toggle" aria-pressed="false">Dark</button>
+      <a class="pill" href="https://github.com/ArchibongHQ/power-station-expansion-diy" style="text-decoration:none;display:inline-flex;align-items:center">Repo</a>
+    </div>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#safety">Safety</a><a href="#picker">Picker</a><a href="#loads">Loads</a>
+    <a href="#duration">Duration</a><a href="#paths">Paths</a><a href="#examples">Examples</a>
+    <a href="#calculator">Calculator</a><a href="#nigeria">Nigeria</a><a href="#steps">Steps</a>
+    <a href="#faq">FAQ</a><a href="#sources">Sources</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kicker">Beginners first. Safety first.</p>
+      <h1>More stored energy. Same power station.</h1>
+      <p class="lede">Power Station Expansion DIY is a plain language guide and sizing calculator to help a homeowner add batteries and solar panels to a portable power station, so essential appliances run longer for less money than buying a bigger unit.</p>
+      <div class="cta-row">
+        <a class="cta" href="#safety">Check if yours can do this</a>
+        <a class="cta quiet" href="#examples">See the two builds</a>
+      </div>
+      <div class="big-nums">
+        <div class="big-num"><b>12,800 Wh</b><span>BLUETTI Apex 200 build, two rack batteries</span></div>
+        <div class="big-num"><b>6,144 Wh</b><span>EcoFlow DELTA 3 Plus build, one rack battery</span></div>
+      </div>
+      <p class="small">Prices checked 21 December 2026. Recheck every price before you pay. No bench test of real hardware sits behind this guide.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 640 520" role="img" aria-labelledby="flow-t flow-d">
+        <title id="flow-t">Energy flow diagram</title>
+        <desc id="flow-d">Panels charge the power station. An outside battery joins the expansion port through a fused cable. The station feeds lights, a fan, a television, and a fridge.</desc>
+        <rect x="8" y="8" width="624" height="504" rx="24" fill="var(--surface)" stroke="var(--line)"/>
+        <g class="sun-spin"><circle cx="92" cy="86" r="30" fill="#F5B544"/><g stroke="#F5B544" stroke-width="6" stroke-linecap="round"><path d="M92 34v-14M92 138v14M40 86H26M158 86h-14M55 49l-10-10M129 123l10 10M129 49l10-10M55 123l-10 10"/></g></g>
+        <rect x="36" y="150" width="150" height="96" rx="14" fill="#0F5C4D"/>
+        <path d="M36 182h150M36 214h150M86 150v96M136 150v96" stroke="#7DD3C8" stroke-width="4"/>
+        <text x="111" y="272" text-anchor="middle" font-size="21" font-weight="700" fill="var(--ink)">Panels</text>
+        <path class="flow-pulse" d="M186 198 H300" stroke="#B45309" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <rect x="300" y="130" width="190" height="170" rx="20" fill="var(--warm)" stroke="var(--energy)" stroke-width="4"/>
+        <text x="395" y="180" text-anchor="middle" font-size="24" font-weight="800" fill="var(--ink)">Power</text>
+        <text x="395" y="212" text-anchor="middle" font-size="24" font-weight="800" fill="var(--ink)">station</text>
+        <rect x="330" y="236" width="130" height="30" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+        <rect class="battery-fill" x="334" y="240" width="122" height="22" rx="6" fill="#B45309"/>
+        <text x="395" y="326" text-anchor="middle" font-size="17" fill="var(--muted)">sets output watts</text>
+        <path class="flow-pulse" d="M330 300 V386" stroke="#B45309" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <rect x="285" y="386" width="220" height="88" rx="16" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/>
+        <text x="395" y="424" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">Outside battery</text>
+        <text x="395" y="452" text-anchor="middle" font-size="17" fill="var(--muted)">fused cable, expansion port only</text>
+        <path class="flow-pulse" d="M490 198 H556" stroke="#0F5C4D" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <g font-size="34"><text x="548" y="150">💡</text><text x="548" y="210">🌀</text><text x="548" y="270">📺</text><text x="548" y="330">🧊</text></g>
+        <text x="570" y="372" text-anchor="middle" font-size="18" fill="var(--muted)">loads</text>
+      </svg>
+      <figcaption>The whole idea in one picture. Panels fill. The battery stores. The station feeds your loads. Text version: energy flows from panels into the station, the outside battery adds storage through the expansion port, and appliances plug into the station.</figcaption>
+    </figure>
+  </div>
+
+  <section id="safety" class="reveal">
+    <p class="kicker">Safety gate. Read this first.</p>
+    <h2>Three lights. No guessing.</h2>
+    <div class="grid three">
+      <div class="card traffic red">
+        <div class="dot" aria-hidden="true">🔴</div>
+        <h3>Never</h3>
+        <ul class="tight">
+          <li>Never feed a battery into a solar input.</li>
+          <li>Never open a sealed unit.</li>
+          <li>Never bypass the battery management system.</li>
+          <li>Never mix battery voltages or chemistries.</li>
+        </ul>
+      </div>
+      <div class="card traffic amber">
+        <div class="dot" aria-hidden="true">🟠</div>
+        <h3>Warranty risk</h3>
+        <p>Neither maker approves third party batteries on the expansion port in the documents checked. The cable maker warns warranty may be void. Choose this path with open eyes, or choose the official battery.</p>
+      </div>
+      <div class="card traffic">
+        <div class="dot" aria-hidden="true">🟢</div>
+        <h3>Before you connect</h3>
+        <ul class="tight">
+          <li>Manual allows this exact connection.</li>
+          <li>Voltage and polarity measured.</li>
+          <li>Fuse on every battery lead.</li>
+          <li>Licensed electrician for house wiring, earthing, changeover, and roof work.</li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>The full safety checklist</summary>
+      <ul>
+        <li>My exact model allows this exact connection, and I have read that in the manual.</li>
+        <li>I have measured voltage and polarity with a multimeter, and both are inside the manual limits.</li>
+        <li>Every battery lead has a fuse or breaker sized to its cable, close to the battery.</li>
+        <li>Batteries I will parallel match in chemistry, nominal voltage, and state of charge, and the maker allows them to be paralleled.</li>
+        <li>My panel string voltage is inside the limit on the coldest expected morning, not just at noon.</li>
+        <li>Equipment sits dry, ventilated, and away from heat and anything that burns easily.</li>
+        <li>Nothing in my plan needs house wiring, mains work, or unsafe roof work by me.</li>
+        <li>I understand the warranty and insurance position, and I accept it with open eyes.</li>
+      </ul>
+      <p>If any line is a no, fix that line first. Full detail sits in the <a href="https://github.com/ArchibongHQ/power-station-expansion-diy/blob/main/GUIDE.md">repo guide</a>.</p>
+    </details>
+  </section>
+
+  <section id="picker" class="reveal">
+    <p class="kicker">Interactive picker</p>
+    <h2>Pick your station. Pick your night.</h2>
+    <p class="lede">One tap each. You get the path, the runtime, and the next step.</p>
+    <div class="card">
+      <h3>Your station</h3>
+      <div class="picker-options" id="station-pick" role="group" aria-label="Pick your station">
+        <button class="pick" data-station="apex" aria-pressed="true">BLUETTI Apex 200</button>
+        <button class="pick" data-station="delta" aria-pressed="false">EcoFlow DELTA 3 Plus</button>
+        <button class="pick" data-station="itel" aria-pressed="false">itel Power Tank</button>
+        <button class="pick" data-station="other" aria-pressed="false">Other or not sure</button>
+      </div>
+      <h3>Your load</h3>
+      <div class="picker-options" id="load-pick" role="group" aria-label="Pick your load">
+        <button class="pick" data-load="140" aria-pressed="false">Night essentials, 140 W</button>
+        <button class="pick" data-load="430" aria-pressed="true">Sample home, 430 W</button>
+        <button class="pick" data-load="1330" aria-pressed="false">Home plus air conditioner, 1,330 W</button>
+      </div>
+      <div id="picker-result" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="loads" class="reveal">
+    <p class="kicker">Know your loads</p>
+    <h2>Tap what you run.</h2>
+    <p class="lede">Sample watts. Your labels win. Watts are speed. Watt hours are distance.</p>
+    <div class="appliance-grid" id="appliance-grid"></div>
+    <div class="card" style="margin-top:16px" aria-live="polite">
+      <div class="stat-row"><span>Your tapped load</span><b id="tapped-watts">430 W peak</b></div>
+      <div class="stat-row"><span>Energy a day</span><b id="tapped-wh">3,640 Wh a day</b></div>
+      <p class="small">Starting point is the sample home: four bulbs, two fans, television, router, laptop, and fridge. Tap to change it. A plug in power meter gives your real numbers, and a fridge needs a full day of measuring because it cycles on and off.</p>
+    </div>
+    <details>
+      <summary>Appliance table with surge and hours</summary>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Appliance</th><th>Running W</th><th>Surge W</th><th>Hours a day</th><th>Wh a day</th></tr></thead>
+        <tbody id="appliance-table"></tbody>
+      </table></div>
+      <p>Motors surge when they start. The inverter surge rating must cover the biggest start while other loads already run, or the station trips to protect itself.</p>
+    </details>
+  </section>
+
+  <section id="duration" class="reveal">
+    <p class="kicker">Duration</p>
+    <h2>One battery. Two batteries.</h2>
+    <p class="lede">Sample 5,120 Wh battery at a steady 430 W load, after 90 percent usable and 88 percent inverter efficiency. Sample factors, not a promise.</p>
+    <div class="card" role="img" aria-label="Bar chart. One sample battery runs about 9.4 hours at 430 watts. Two sample batteries run about 18.9 hours.">
+      <div class="bar-row"><span>One battery</span><div class="bar-track"><div class="bar-fill" data-width="50"></div></div><span class="bar-val">9.4 hours</span></div>
+      <div class="bar-row"><span>Two batteries</span><div class="bar-track"><div class="bar-fill teal" data-width="100"></div></div><span class="bar-val">18.9 hours</span></div>
+      <div class="bar-row"><span>Night load 140 W, one</span><div class="bar-track"><div class="bar-fill" data-width="100"></div></div><span class="bar-val">about 29 hours</span></div>
+      <div class="bar-row"><span>With air conditioner, one</span><div class="bar-track"><div class="bar-fill" data-width="16"></div></div><span class="bar-val">about 3 hours</span></div>
+      <p class="small">Text version: usable watt hours equal stored watt hours times usable fraction times inverter efficiency. Runtime equals usable watt hours divided by load watts. Doubling storage doubles runtime, and refill energy roughly doubles too.</p>
+    </div>
+    <figure style="margin-top:16px">
+      <img src="../visuals/03-runtime-one-two-batteries.svg" alt="Runtime with one and two batteries chart">
+      <figcaption>Sample runtimes at a steady 430 watt load. One sample battery, then two, after reserve and inverter loss.</figcaption>
+    </figure>
+  </section>
+
+  <section id="paths" class="reveal">
+    <p class="kicker">Three paths</p>
+    <h2>Pick a path with open eyes.</h2>
+    <div class="grid three">
+      <div class="card traffic"><div class="dot" aria-hidden="true">🟢</div><h3>1. Official battery</h3>
+        <p>Same maker. Designed to work together. Warranty path stays clean. Usually the highest price per watt hour.</p></div>
+      <div class="card traffic amber"><div class="dot" aria-hidden="true">🟠</div><h3>2. Third party, expansion port</h3>
+        <p>The video method. Fused cable, 51.2 V battery, 50 A cap. Money saved. Warranty may be void. Never through a solar input.</p></div>
+      <div class="card traffic"><div class="dot" aria-hidden="true">🏠</div><h3>3. Hybrid inverter</h3>
+        <p>Fixed home system. Rack battery such as Pylontech belongs here. Electrician fitted. Highest starting cost, most room to grow.</p></div>
+    </div>
+    <figure style="margin-top:16px">
+      <img src="../visuals/04-three-expansion-paths.svg" alt="Three expansion paths diagram">
+      <figcaption>Official battery, third party battery on the expansion port at warranty risk, and hybrid inverter with a rack battery.</figcaption>
+    </figure>
+    <details><summary>When not to expand</summary>
+      <ul>
+        <li>Your manual forbids the connection, or the maker will not confirm it in writing.</li>
+        <li>Your loads need more watts at once than the station can deliver. A battery adds runtime, not output.</li>
+        <li>You cannot refill the bigger battery on a normal day.</li>
+        <li>The only battery spot is hot, wet, cramped, or near cooking fuel.</li>
+        <li>The battery has no datasheet, no maker name, or a price far below every other seller.</li>
+        <li>Your station battery is already weak or swollen. Repair or replace first.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section id="examples" class="reveal">
+    <p class="kicker">The two builds</p>
+    <h2>Side by side.</h2>
+    <div class="vs">
+      <div class="card">
+        <h3>BLUETTI Apex 200</h3>
+        <div class="stat-row"><span>Station storage</span><b>2,560 Wh</b></div>
+        <div class="stat-row"><span>Outside batteries</span><b>2 × 5,120 Wh</b></div>
+        <div class="stat-row"><span>Total nameplate</span><b>12,800 Wh</b></div>
+        <div class="stat-row"><span>Output</span><b>3,200 W</b></div>
+        <div class="stat-row"><span>Solar input</span><b>3,000 W total</b></div>
+        <div class="stat-row"><span>Runtime at 430 W</span><b>about 23.6 hours</b></div>
+        <p class="small">Output does not unlock to 3,600 W with third party batteries. That was proven in the video test. United States unit is 120 V, so check your regional version.</p>
+      </div>
+      <div class="mid" aria-hidden="true">VS</div>
+      <div class="card">
+        <h3>EcoFlow DELTA 3 Plus</h3>
+        <div class="stat-row"><span>Station storage</span><b>1,024 Wh</b></div>
+        <div class="stat-row"><span>Outside batteries</span><b>1 × 5,120 Wh</b></div>
+        <div class="stat-row"><span>Total nameplate</span><b>6,144 Wh</b></div>
+        <div class="stat-row"><span>Output</span><b>1,800 W</b></div>
+        <div class="stat-row"><span>Solar input</span><b>1,000 W, two ports</b></div>
+        <div class="stat-row"><span>Runtime at 430 W</span><b>about 11.3 hours</b></div>
+        <p class="small">Two Renogy 400 W panels, one per solar port, never joined to each other.</p>
+      </div>
+    </div>
+    <div class="refusal" style="margin-top:16px">Do not copy the 425 W panel test at the end of video two. Those panels read 17.5 A short circuit current against a 15 A port limit, and EcoFlow told the creator not to use them.</div>
+    <div class="grid two" style="margin-top:16px">
+      <div class="card traffic red"><h3>itel Power Tank: no</h3>
+        <p>Power Tank 500 and Power Tank 1000 have no expansion port in the documents found. This method does not fit. Solar charging inside the stated limits is the proved path.</p></div>
+      <div class="card traffic amber"><h3>Pylontech: hybrid only</h3>
+        <p>No direct connection to any station in this guide. Close voltage is not approval. Pylontech fits a hybrid inverter system as a separate main system.</p></div>
+    </div>
+  </section>
+
+  <section id="calculator" class="reveal">
+    <p class="kicker">Calculator</p>
+    <h2>Slide. See. Check.</h2>
+    <p class="lede">Same maths and same refusal rules as calculator.py in the repo. Nothing leaves this page.</p>
+    <div class="card calc">
+      <div>
+        <div class="field"><label for="calc-station">Station preset</label>
+          <select id="calc-station">
+            <option value="delta">EcoFlow DELTA 3 Plus build</option>
+            <option value="apex">BLUETTI Apex 200 build</option>
+          </select></div>
+        <div class="field"><label for="load-w">Peak load <output id="load-w-out">350 W</output></label>
+          <input type="range" id="load-w" min="50" max="3600" step="10" value="350"></div>
+        <div class="field"><label for="daily-wh">Energy a day <output id="daily-wh-out">2,740 Wh</output></label>
+          <input type="range" id="daily-wh" min="200" max="12000" step="20" value="2740"></div>
+        <div class="field"><label for="batt-count">Outside batteries <output id="batt-count-out">1</output></label>
+          <input type="range" id="batt-count" min="0" max="2" step="1" value="1"></div>
+        <div class="field"><label for="panel-count">Panels <output id="panel-count-out">1</output></label>
+          <input type="range" id="panel-count" min="0" max="6" step="1" value="1"></div>
+        <div class="field"><label for="cable-m">Cable length, one way <output id="cable-m-out">1 m</output></label>
+          <input type="range" id="cable-m" min="1" max="10" step="0.5" value="1"></div>
+        <details><summary>Advanced limits</summary>
+          <div class="field"><label for="panel-isc">Panel short circuit current, amps</label>
+            <input type="number" id="panel-isc" step="0.01" value="13.06"></div>
+          <p class="small">Try 17.5 amps on the DELTA 3 Plus preset to see a refusal. That is the 425 W panel warning in numbers.</p>
+        </details>
+      </div>
+      <div id="calc-result" aria-live="polite"></div>
+    </div>
+    <p class="small">Cable size from this tool is a planning floor only. The build cable in both examples is the fused 8 AWG WattLINK cable, 50 A both ways. Check the fuse printed on the cable you receive.</p>
+  </section>
+
+  <section id="nigeria" class="reveal">
+    <p class="kicker">Nigeria</p>
+    <h2>Parts tiers, in naira.</h2>
+    <p class="lede">Checked 21 December 2026. Parts only. Station and labour excluded where stated. Recheck before you pay.</p>
+    <div class="card" role="img" aria-label="Bar chart of Nigeria parts tiers. One battery 1,749,290 naira. Two batteries 3,347,690 naira. Hybrid inverter plus Pylontech with six panels and one battery 3,337,690 naira.">
+      <div class="bar-row"><span>One battery</span><div class="bar-track"><div class="bar-fill" data-width="52"></div></div><span class="bar-val">₦1.75m</span></div>
+      <div class="bar-row"><span>Two batteries</span><div class="bar-track"><div class="bar-fill teal" data-width="100"></div></div><span class="bar-val">₦3.35m</span></div>
+      <div class="bar-row"><span>Hybrid + Pylontech</span><div class="bar-track"><div class="bar-fill" data-width="100"></div></div><span class="bar-val">₦3.34m</span></div>
+      <p class="small">Exact totals: 1,749,290 naira, 3,347,690 naira, and 3,337,690 naira. Hybrid with a second battery is 4,436,590 naira. Add a licensed electrician quote before comparing.</p>
+    </div>
+    <div class="grid three" style="margin-top:16px">
+      <div class="card"><h3>Pylontech UF5000</h3><b style="font-size:1.7rem;color:var(--energy)">₦1,098,900</b>
+        <p class="small">Fouani Nigeria, in stock, 21 December 2026. Hybrid path only.</p></div>
+      <div class="card"><h3>Jinko 725 W panel</h3><b style="font-size:1.7rem;color:var(--energy)">₦173,600</b>
+        <p class="small">Fouani Nigeria per panel, in stock, 21 December 2026. Smaller Jinko panels were out of stock.</p></div>
+      <div class="card"><h3>itel Power Tank</h3><b style="font-size:1.7rem;color:var(--energy)">from ₦290,000</b>
+        <p class="small">Tank 500 from 290,000 naira. Tank 1000 from 610,000 naira. Distributor figures, 21 December 2026.</p></div>
+    </div>
+    <details><summary>Buying in Nigeria and importing</summary>
+      <p>Confirm warranty handling in Nigeria before paying, in writing on the receipt. Inspect panel glass, frame, labels, and serial numbers on pickup. Photograph labels and the receipt.</p>
+      <p>No AliExpress, Amazon, or eBay landed cost to Nigeria is stated, because shipping and import fees could not be proven on 21 December 2026. Shelf price is not landed cost. United States units are 120 V. Nigeria is 230 V, 50 hertz, Type D and Type G plugs. An adapter changes shape, not voltage.</p>
+    </details>
+    <figure style="margin-top:16px">
+      <img src="../visuals/10-nigeria-shopping-map.svg" alt="Nigeria shopping map diagram">
+      <figcaption>Where each part comes from in the Nigeria section, and what to inspect before signing.</figcaption>
+    </figure>
+  </section>
+
+  <section id="steps" class="reveal">
+    <p class="kicker">Build order</p>
+    <h2>One battery first. Test. Then grow.</h2>
+    <div class="ladder">
+      <div class="rung"><b>1</b><h3>Check</h3><p class="small">Safety gate. Manual limits written down. Multimeter ready.</p></div>
+      <div class="rung"><b>2</b><h3>One battery</h3><p class="small">Charge both sides full, separately. Rest. Measure. Gap 1 V or less. Connect fused cable.</p></div>
+      <div class="rung"><b>3</b><h3>Test</h3><p class="small">Known load. Watch cables, joints, and heat on the first runs.</p></div>
+      <div class="rung"><b>4</b><h3>Grow</h3><p class="small">Second matching battery, own fused lead. More panels inside input limits. Or hybrid inverter later.</p></div>
+    </div>
+    <details><summary>Cables, accessories, and the shopping list</summary>
+      <p>Current first, then cable, then fuse. The fuse protects the cable and sits close to the battery. Never fit a bigger fuse to stop a fuse blowing. A blowing fuse is a message.</p>
+      <ul>
+        <li>Fused expansion cable made for your exact port</li>
+        <li>MC4 connector pairs for panels</li>
+        <li>Copper cable sized by the calculator, lugs, heat shrink, cable ties</li>
+        <li>Fuse or breaker on every battery lead</li>
+        <li>Multimeter that reads DC volts and amps</li>
+        <li>Panel rails and fixings rated for your panels</li>
+        <li>Surge protection the maker and local code call for</li>
+      </ul>
+      <figure><img src="../visuals/07-cable-fuse-sizing.svg" alt="Cable and fuse sizing diagram">
+      <figcaption>Size the fuse to the cable. Place it close to the battery.</figcaption></figure>
+    </details>
+    <details><summary>Hacks and payback, honestly</summary>
+      <ul>
+        <li>Run heavy loads in solar hours, when panels carry them directly.</li>
+        <li>Precool the fridge while the sun is strong.</li>
+        <li>Cut the night load. Halving load doubles runtime without buying anything.</li>
+        <li>Payback depends on your grid band, fuel price, and daily energy. No single five year number fits every home, so this guide prints none.</li>
+      </ul>
+    </details>
+    <details><summary>Troubleshooting</summary>
+      <ul>
+        <li><b>Will not charge:</b> check polarity, input limits, and fuse before anything else.</li>
+        <li><b>Charges slowly:</b> the lowest cap wins, panel, input, or battery. Find which one.</li>
+        <li><b>Trips under load:</b> surge or peak over the inverter rating. Run loads at different times.</li>
+        <li><b>Batteries imbalanced:</b> charge separately to full, rest, measure, reconnect inside the allowed gap.</li>
+        <li><b>Hot cable or joint:</b> stop. Heat means resistance or overload. Fix the cause, never upsize the fuse.</li>
+        <li><b>Error codes:</b> manual first, then maker support, with photos and serial numbers ready.</li>
+      </ul>
+    </details>
+    <details><summary>Out of scope</summary>
+      <p>House rewiring, grid export, opening sealed units, cell level battery building, and anything your local code reserves for a licensed person. Advanced notes in the repo guide are marked and can be skipped safely.</p>
+    </details>
+  </section>
+
+  <section id="gallery" class="reveal">
+    <p class="kicker">Pictures</p>
+    <h2>Every concept, drawn.</h2>
+    <div class="grid two" id="visual-gallery"></div>
+  </section>
+
+  <section id="faq" class="reveal">
+    <p class="kicker">FAQ</p>
+    <h2>Short answers. Tap to open.</h2>
+    <div id="faq-list"></div>
+  </section>
+
+  <section id="sources" class="reveal">
+    <p class="kicker">Sources and credit</p>
+    <h2>Honest credit.</h2>
+    <div class="grid two">
+      <div class="card"><h3>Example 1 video</h3>
+        <p><a href="https://www.youtube.com/watch?v=p96IAVfhJd8">Power Stations Are RIPPING You Off. That ENDS Right Now! Bluetti Apex 200 Hack</a>, by There&rsquo;s A Trick For That, published 6 November 2026, accessed 21 December 2026.</p>
+        <p class="small">Credited at 1:25 solar inputs, 3:27 heater test, 3:50 two rack batteries, 6:22 charging together, 7:02 generator assist, 8:51 output limit, 10:27 Apex 300 comparison, 17:39 costs.</p></div>
+      <div class="card"><h3>Example 2 video</h3>
+        <p><a href="https://www.youtube.com/watch?v=eXWVk55sZB4">EcoFlow Hates Me For Showing You This</a>, by Footprint Hero with Alex Beale, published 28 August 2026, accessed 21 December 2026.</p>
+        <p class="small">Credited at 3:58 WattCycle kit, 6:29 panel checks, 8:17 Renogy choice, 9:11 connection, 11:13 charge matching, 14:42 panel risk, 17:05 downsides.</p></div>
+    </div>
+    <p class="small" style="margin-top:16px">Method studied, rewritten in our own words, checked against maker manuals, and extended with safety, sizing, and sourcing material. No video text, frames, or diagrams are copied. All visuals are original drawings. Where a manual and a video or listing disagree, this guide follows the manual and says so.</p>
+    <div class="cta-row">
+      <a class="cta" href="https://github.com/ArchibongHQ/power-station-expansion-diy/blob/main/GUIDE.md">Read the full guide</a>
+      <a class="cta quiet" href="https://github.com/ArchibongHQ/power-station-expansion-diy/releases/tag/v0.1.0">Download the guide pack</a>
+      <a class="cta quiet" href="https://github.com/ArchibongHQ/power-station-expansion-diy/blob/main/calculator.py">Calculator script</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Power Station Expansion DIY</b>. MIT licence. Maintainer: Peter Archibong (ArchibongHQ).</p>
+    <p>Prices checked 21 December 2026 and will move. This site replaces neither your maker manual, your local electrical code, nor a licensed electrician.</p>
+  </div>
+</footer>
+<script src="calculator.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
