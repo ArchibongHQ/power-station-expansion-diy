@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-labelledby="t d">
+<title id="t">Cold morning voltage rise</title>
+<desc id="d">Sample string voltage is eighty volts warm and about eighty four point five volts on a cold morning, over a sample eighty four volt MPPT limit. Check the coldest morning.</desc>
+<rect x="0" y="0" width="800" height="540" rx="18" fill="#ffffff"/>
+<rect x="1" y="1" width="798" height="538" rx="17" fill="none" stroke="#c9d6e2" stroke-width="2"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#14202b} .h{font-size:30px;font-weight:bold} .b{font-size:20px} .s{font-size:17px;fill:#4a5a68} .bb{font-size:20px;font-weight:bold}</style>
+<text x="40" y="52" class="h">Cold morning voltage rise</text>
+<text x="40" y="105" class="s" text-anchor="start">Sample: panel Voc 40 V at 25 C, rises 0.28% per degree colder</text><text x="40" y="160" class="bb" text-anchor="start">Label, warm noon, 2 panels</text><rect x="40" y="175" width="480" height="48" rx="14" fill="#dcefff" stroke="#1f7fd1" stroke-width="2"/><text x="535" y="207" class="bb" text-anchor="start">80.0 V</text><text x="40" y="255" class="bb" text-anchor="start">Cold morning 5 C, 2 panels</text><rect x="40" y="270" width="510" height="48" rx="14" fill="#fff3d6" stroke="#f2a007" stroke-width="2"/><text x="565" y="302" class="bb" text-anchor="start">about 84.5 V</text><text x="40" y="350" class="bb" text-anchor="start">Sample MPPT limit</text><rect x="40" y="365" width="505" height="48" rx="14" fill="#ffe1e1" stroke="#d64545" stroke-width="2"/><text x="560" y="397" class="bb" text-anchor="start">84 V</text><text x="40" y="475" class="bb" text-anchor="start">Label maths passes. Cold morning breaks the limit.</text><text x="40" y="510" class="s" text-anchor="start">Always check cold Voc with your datasheet coefficient.</text>
+</svg>
