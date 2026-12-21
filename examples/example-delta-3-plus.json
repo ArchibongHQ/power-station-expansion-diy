@@ -1,0 +1,62 @@
+{
+  "appliances": [
+    {
+      "name": "Lights",
+      "watts": 10,
+      "surge_watts": 10,
+      "hours_per_day": 5,
+      "quantity": 4
+    },
+    {
+      "name": "Fridge",
+      "watts": 100,
+      "surge_watts": 600,
+      "hours_per_day": 10,
+      "quantity": 1
+    },
+    {
+      "name": "Router",
+      "watts": 10,
+      "surge_watts": 10,
+      "hours_per_day": 24,
+      "quantity": 1
+    },
+    {
+      "name": "TV",
+      "watts": 100,
+      "surge_watts": 100,
+      "hours_per_day": 5,
+      "quantity": 1
+    },
+    {
+      "name": "Fan",
+      "watts": 50,
+      "surge_watts": 50,
+      "hours_per_day": 8,
+      "quantity": 2
+    }
+  ],
+  "station_usable_wh": 811,
+  "inverter_watts": 1800,
+  "inverter_surge_watts": 3600,
+  "expansion_battery_wh": 4055,
+  "expansion_battery_count": 1,
+  "expansion_battery_voltage": 51.2,
+  "station_input_min_volts": 40,
+  "station_input_max_volts": 60,
+  "solar_max_volts": 60,
+  "solar_max_amps": 15,
+  "solar_max_watts": 500,
+  "panel_watts": 400,
+  "panel_voc": 39.4,
+  "panel_isc": 13.06,
+  "panel_count": 1,
+  "panel_wiring": "parallel",
+  "voc_cold_factor": 1.1,
+  "battery_voltage": 51.2,
+  "battery_max_discharge_amps": 50,
+  "cable_length_m": 1,
+  "system_voltage": 51.2,
+  "sun_hours": 5,
+  "solar_efficiency": 0.75
+}
