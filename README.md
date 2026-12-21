@@ -17,7 +17,8 @@ Two plain verdicts save readers money. The itel Power Tank 500 and Power Tank 10
 - [skill/SKILL.md](skill/SKILL.md): an agent skill that walks any reader through sizing, compatibility checks, shopping, and safety stops, running the calculator instead of guessing.
 - [visuals](visuals): ten original vector visuals, one per concept, each with alt text, caption, and a text version in [docs/visuals.md](docs/visuals.md).
 - [docs/research](docs/research): dated research notes behind the guide, covering both videos, device limits and safety, and Nigeria and global pricing checked 21 December 2026. Prices move, so recheck every price before paying.
-- [tests](tests): automated tests for the calculator. Run them with `python3 -m unittest discover -s tests -v`.
+- [website](website): picture first website source, safety gate first, interactive picker and calculator mirroring calculator.py. Run it from the repo root with `python3 -m http.server 8000`, then open `http://localhost:8000/website/`.
+- [tests](tests): automated tests for the calculator. Run them with `python3 -m unittest discover -s tests -v`. Browser calculator parity tests run with `node --test tests/test_website_calculator.mjs`.
 
 ## Nigeria price highlights, checked 21 December 2026
 
@@ -31,4 +32,4 @@ This guide was inspired by two videos, credited in full in section 18 of the gui
 
 MIT licence, see [LICENSE](LICENSE). Maintainer: Peter Archibong (ArchibongHQ).
 
-A website may follow after maintainer review of this guide. This repo is the guide, the calculator, the skill, and the evidence. Nothing here is deployment, and nothing here replaces your maker manual, your local electrical code, or a licensed electrician.
+The website is live as a Meta Space named Power Station Expansion DIY, deployed from the merged website source in this repo. This repo stays the source of truth, and GitHub holds code only. The suggested public static home after maintainer approval is Cloudflare Pages, for example a clean public guide site people can share. Nothing here replaces your maker manual, your local electrical code, or a licensed electrician.
