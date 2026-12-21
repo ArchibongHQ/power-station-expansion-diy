@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-labelledby="t d">
+<title id="t">Run time: one battery, two batteries</title>
+<desc id="d">Sample run time at 430 watts is about 9.4 hours with one sample battery and about 18.9 hours with two, after reserve and inverter loss.</desc>
+<rect x="0" y="0" width="800" height="540" rx="18" fill="#ffffff"/>
+<rect x="1" y="1" width="798" height="538" rx="17" fill="none" stroke="#c9d6e2" stroke-width="2"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#14202b} .h{font-size:30px;font-weight:bold} .b{font-size:20px} .s{font-size:17px;fill:#4a5a68} .bb{font-size:20px;font-weight:bold}</style>
+<text x="40" y="52" class="h">Run time: one battery, two batteries</text>
+<text x="40" y="105" class="s" text-anchor="start">Sample numbers only: 5,120 Wh battery, 90% usable, 88% inverter, 430 W load</text><text x="40" y="160" class="bb" text-anchor="start">One battery</text><rect x="40" y="180" width="330" height="64" rx="14" fill="#dcefff" stroke="#1f7fd1" stroke-width="2"/><text x="60" y="222" class="bb" text-anchor="start">about 9.4 hours</text><text x="40" y="300" class="bb" text-anchor="start">Two batteries</text><rect x="40" y="320" width="660" height="64" rx="14" fill="#dcf5e7" stroke="#1e9e62" stroke-width="2"/><text x="60" y="362" class="bb" text-anchor="start">about 18.9 hours</text><text x="40" y="470" class="bb" text-anchor="start">Doubling storage doubles run time at the same load.</text><text x="40" y="505" class="s" text-anchor="start">Refill energy also doubles. Panels or charging must keep up.</text>
+</svg>
