@@ -32,4 +32,4 @@ This guide was inspired by two videos, credited in full in section 18 of the gui
 
 MIT licence, see [LICENSE](LICENSE). Maintainer: Peter Archibong (ArchibongHQ).
 
-The website is live as a Meta Space named Power Station Expansion DIY, deployed from the merged website source in this repo. This repo stays the source of truth, and GitHub holds code only. The suggested public static home after maintainer approval is Cloudflare Pages, for example a clean public guide site people can share. Nothing here replaces your maker manual, your local electrical code, or a licensed electrician.
+The website is live at https://power-station-expansion-diy.pages.dev/ on Cloudflare Pages, deployed by direct upload of the exact merged website source in this repo. This repo stays the source of truth, and GitHub holds code only. Future website corrections land in this repo first through a pull request, then the merged source is redeployed to Cloudflare Pages, because the Pages project uses direct upload and does not build from GitHub. Nothing here replaces your maker manual, your local electrical code, or a licensed electrician.
